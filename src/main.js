@@ -1,7 +1,9 @@
 import {createApp} from 'vue'
 import {createRouter, createWebHistory} from "vue-router";
+import HomePage from "@/components/HomePage";
+import LoginPage from "@/components/LoginPage";
+import UserListPage from "@/components/UserListPage";
 
-const Home = {template: '<div>Home</div>'}
 
 // 2. 定义一些路由
 // 每个路由都需要映射到一个组件。
@@ -10,13 +12,15 @@ const routes = [
     {
         path: '/',
         components: {
-            default: Home,
+            default: HomePage,
             // // LeftSidebar: LeftSidebar 的缩写
             // LeftSidebar,
             // // 它们与 `<router-view>` 上的 `name` 属性匹配
             // RightSidebar,
         },
     },
+    {path: '/login', component: LoginPage},
+    {path: '/users', component: UserListPage},
     // {path: '/', component: Home},
     // {path: '/about', component: About, name: 'about'},
     // {path: '/users/:id', name: 'user', component: Users},
