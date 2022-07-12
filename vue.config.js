@@ -1,4 +1,6 @@
-const { defineConfig } = require('@vue/cli-service')
+const {defineConfig} = require('@vue/cli-service')
 module.exports = defineConfig({
-  transpileDependencies: true
+    transpileDependencies: true,
+    // https://www.jianshu.com/p/4b0d7701103b
+    runtimeCompiler: true,
 })
