@@ -1,10 +1,10 @@
 <template>
   <div id="login-div">
     <div>
-      <input id="username" type="text" placeholder="用户名">
+      <input id="username" type="text" placeholder="用户名" v-model="username">
     </div>
     <div>
-      <input id="password" type="text" placeholder="密码">
+      <input id="passwd" type="text" placeholder="密码" v-model="passwd">
     </div>
     <div>
       <button id="login-button" @click="login">
@@ -19,19 +19,27 @@ import axios from 'axios';
 
 export default {
   name: "LoginPage",
+  data() {
+    return {
+      username: 'testuser',
+      passwd: 'abc',
+    }
+  },
   emits: [
     'login'
   ],
   methods: {
     login() {
-      console.log('abc');
-      console.log(document.getElementById("username"));
-      console.log(document.getElementById("password"));
-      axios.post('/api/', {})
+      var that = this;
+      axios.post('/api/login', {
+        username: that.username,
+        passwd: that.passwd
+      })
           .then(function (response) {
             console.log(response);
           })
           .catch(function (error) {
+            console.log(that.username);
             console.log(error);
           });
     }
