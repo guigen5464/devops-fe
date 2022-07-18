@@ -23,8 +23,16 @@ const routes = [
     },
     {path: '/login', component: LoginPage},
     {path: '/users', component: UserListPage},
-    {path: '/pipelines', component: PipelinePage},
-    {path: '/pipelines/:pipelineName/config', component: PipelineConfigPage},
+    {
+        path: '/pipelines',
+        component: PipelinePage
+    },
+    {
+        path: '/pipelines/:pipelineName/config',
+        name: 'pipelineConfigPage',
+        component: PipelineConfigPage,
+        props: true
+    },
     // {path: '/', component: Home},
     // {path: '/about', component: About, name: 'about'},
     // {path: '/users/:id', name: 'user', component: Users},

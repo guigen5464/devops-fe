@@ -10,7 +10,12 @@
       <tr v-for="pipeline in pipelines"
           :key="pipeline.name">
         <!--        <td>{{ pipeline.id }}</td>-->
-        <td>{{ pipeline.name }}</td>
+        <td>
+          {{ pipeline.name }}
+          <router-link :to="{name:'pipelineConfigPage', params:{pipelineName: pipeline.name}}">
+            编辑
+          </router-link>
+        </td>
         <!--        <td>{{ pipeline.pipelinename }}</td>-->
         <!--        <td>{{ pipeline.createTime }}</td>-->
         <!--        <td>{{ pipeline.updateTime }}</td>-->

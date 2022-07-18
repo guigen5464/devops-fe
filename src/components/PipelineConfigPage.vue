@@ -32,11 +32,8 @@ import ShellStepPage from "@/components/step/ShellStepPage";
 
 export default {
   components: {ShellStepPage, EchoStepPage, GitStepPage},
-  computed: {
-    pipelineName() {
-      // 我们很快就会看到 `params` 是什么
-      return this.$route.params.pipelineName;
-    },
+  props: {
+    pipelineName: String
   },
   data() {
     return {
