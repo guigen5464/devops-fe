@@ -3,6 +3,8 @@ import {createRouter, createWebHistory} from "vue-router";
 import HomePage from "@/components/HomePage";
 import LoginPage from "@/components/LoginPage";
 import UserListPage from "@/components/UserListPage";
+import PipelinePage from "@/components/PipelinePage";
+import PipelineConfigPage from "@/components/PipelineConfigPage";
 
 
 // 2. 定义一些路由
@@ -21,6 +23,8 @@ const routes = [
     },
     {path: '/login', component: LoginPage},
     {path: '/users', component: UserListPage},
+    {path: '/pipelines', component: PipelinePage},
+    {path: '/pipelines/:pipelineName/config', component: PipelineConfigPage},
     // {path: '/', component: Home},
     // {path: '/about', component: About, name: 'about'},
     // {path: '/users/:id', name: 'user', component: Users},
