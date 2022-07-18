@@ -5,13 +5,14 @@
       <div v-for="branch in stage.branches" :key="branch">
         <div v-for="step in branch.steps" :key="step">
           <div v-if="step.name==='git'">
-            <git-step-page :stepProp="step"></git-step-page>
+            <git-step-page :step="step"></git-step-page>
           </div>
           <div v-else-if="step.name==='echo'">
-            <echo-step-page :stepProp="step"></echo-step-page>
+            <echo-step-page :step="step"></echo-step-page>
+            <!--            <echo-step-page v-model="step"></echo-step-page>-->
           </div>
           <div v-else-if="step.name==='sh'">
-            <shell-step-page :stepProp="step"></shell-step-page>
+            <shell-step-page :step="step"></shell-step-page>
           </div>
         </div>
       </div>
@@ -33,7 +34,7 @@ import ShellStepPage from "@/components/step/ShellStepPage";
 export default {
   components: {ShellStepPage, EchoStepPage, GitStepPage},
   props: {
-    pipelineName: String
+    pipelineName: String,
   },
   data() {
     return {
@@ -58,6 +59,8 @@ export default {
     },
     echoabc() {
       console.log('abc');
+      console.log(this.stages);
+      console.log(JSON.stringify(this.stages));
     }
   },
 }

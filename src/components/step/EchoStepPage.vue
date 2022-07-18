@@ -1,10 +1,11 @@
 <template>
   <div class="echoDiv">
-    <!--    {{ step }}-->
     <h3>Echo</h3>
+
     <div class="textareaDiv">
       <textarea class="echoTextarea"
-                v-model="Object.values(step.args.argMap)[0]">
+                v-model="step.args.argMap['<anonymous>']"
+                @change="logChange()">
       </textarea>
     </div>
   </div>
@@ -14,12 +15,12 @@
 export default {
   name: "EchoStepPage",
   props: {
-    stepProp: Object,
+    step: Object,
   },
-  data() {
-    return {
-      step: this.stepProp,
-    }
+  methods: {
+    logChange() {
+
+    },
   },
 }
 </script>

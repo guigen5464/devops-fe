@@ -21,12 +21,7 @@
 export default {
   name: "GitStepPage",
   props: {
-    stepProp: Object,
-  },
-  data() {
-    return {
-      step: this.stepProp,
-    }
+    step: Object,
   },
 }
 </script>

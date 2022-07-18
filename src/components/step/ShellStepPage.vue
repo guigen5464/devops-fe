@@ -4,7 +4,8 @@
     <h3>Shell</h3>
     <div class="textareaDiv">
       <textarea class="shellTextarea"
-                v-model="Object.values(step.args.argMap)[0]">
+                v-model="Object.values(step.args.argMap)[0]"
+                @change="logChange()">
       </textarea>
     </div>
   </div>
@@ -14,11 +15,12 @@
 export default {
   name: "ShellStepPage",
   props: {
-    stepProp: Object,
+    step: Object,
   },
-  data() {
-    return {
-      step: this.stepProp,
+  methods: {
+    logChange() {
+      console.log(this.step);
+      console.log(JSON.stringify(this.step));
     }
   },
 }
