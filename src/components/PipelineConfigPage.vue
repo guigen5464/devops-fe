@@ -1,7 +1,7 @@
 <template>
   <div id="pipeline-config-div">
     {{ pipelineName }}
-    <div v-for="stage in stages" :key="stage">
+    <div v-for="stage in stages.stages" :key="stage">
       <div v-for="branch in stage.branches" :key="branch">
         <div v-for="step in branch.steps" :key="step">
           <div v-if="step.name==='git'">
@@ -18,7 +18,7 @@
       </div>
     </div>
     <div>
-      <button id="savePipelineConfig" @click="echoabc">
+      <button id="savePipelineConfig" @click="saveStages()">
         保存
       </button>
     </div>
@@ -38,7 +38,7 @@ export default {
   },
   data() {
     return {
-      stages: [],
+      stages: {},
     }
   },
   mounted() {
@@ -47,7 +47,7 @@ export default {
     axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/config/stages')
         .then(function (response) {
           console.log(response.data);
-          that.stages = response.data.data;
+          that.stages = response.data;
         })
         .catch(function (error) {
           console.log(error);
@@ -57,10 +57,19 @@ export default {
     create() {
       console.log("create... method not completed.");
     },
-    echoabc() {
+    saveStages() {
       console.log('abc');
       console.log(this.stages);
       console.log(JSON.stringify(this.stages));
+
+      axios.put('/api/jenkins/pipelines/' + this.pipelineName + '/config/stages',
+          this.stages)
+          .then(function (response) {
+            console.log(response.data);
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
     }
   },
 }
