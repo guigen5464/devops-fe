@@ -4,6 +4,8 @@
       <thead>
       <tr>
         <td>name</td>
+        <td>编辑</td>
+        <td>部署</td>
       </tr>
       </thead>
       <tbody>
@@ -12,8 +14,15 @@
         <!--        <td>{{ pipeline.id }}</td>-->
         <td>
           {{ pipeline.name }}
+        </td>
+        <td>
           <router-link :to="{name:'pipelineConfigPage', params:{pipelineName: pipeline.name}}">
             编辑
+          </router-link>
+        </td>
+        <td>
+          <router-link :to="{name:'pipelineDeployPage', params:{pipelineName: pipeline.name}}">
+            部署
           </router-link>
         </td>
         <!--        <td>{{ pipeline.pipelinename }}</td>-->
