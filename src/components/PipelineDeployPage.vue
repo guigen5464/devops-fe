@@ -8,6 +8,14 @@
       <button id="removeDeploy" @click="removePods()">
         删除部署
       </button>
+      <button id="getPodLog" @click="getPodLog()">
+        查看日志
+      </button>
+      <div>
+        <textarea id="podLogTextArea" :value="logContext" readonly>
+
+        </textarea>
+      </div>
     </div>
   </div>
 </template>
@@ -19,9 +27,13 @@ export default {
   props: {
     pipelineName: String,
   },
+  data() {
+    return {
+      logContext: '',
+    }
+  },
   methods: {
     deployPods() {
-      console.log('deploy');
       axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
@@ -31,10 +43,20 @@ export default {
           });
     },
     removePods() {
-      console.log('deploy');
       axios.delete('/api/jenkins/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+    },
+    getPodLog() {
+      var that = this;
+      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/log')
+          .then(function (response) {
+            console.log(response.data);
+            that.logContext = response.data.data;
           })
           .catch(function (error) {
             console.log(error);
@@ -50,6 +72,11 @@ div#deploy-div button {
   height: 40px;
   background: #6ea8f0;
   margin: 15px;
+}
+
+textarea#podLogTextArea {
+  width: 80%;
+  height: 600px;
 }
 
 </style>
