@@ -2,6 +2,12 @@
   <div id="deploy-div">
     {{ pipelineName }}
     <div>
+      <button id="startCompile" @click="buildPipeline()">
+        构建流水线
+      </button>
+      <button id="getCompileLog" @click="getBuildLog()">
+        查看构建日志
+      </button>
       <button id="startDeploy" @click="deployPods()">
         开始部署
       </button>
@@ -9,7 +15,7 @@
         删除部署
       </button>
       <button id="getPodLog" @click="getPodLog()">
-        查看日志
+        查看部署日志
       </button>
       <div>
         <textarea id="podLogTextArea" :value="logContext" readonly>
@@ -33,8 +39,28 @@ export default {
     }
   },
   methods: {
+    buildPipeline() {
+      axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/build', {})
+          .then(function () {
+            // console.log(response.data);
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+    },
+    getBuildLog() {
+      var that = this;
+      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/last_log')
+          .then(function (response) {
+            console.log(response.data);
+            that.logContext = response.data.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+    },
     deployPods() {
-      axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/deploy', {})
+      axios.post('/api/k8s/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
           })
@@ -43,7 +69,7 @@ export default {
           });
     },
     removePods() {
-      axios.delete('/api/jenkins/pipelines/' + this.pipelineName + '/deploy', {})
+      axios.delete('/api/k8s/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
           })
@@ -53,7 +79,7 @@ export default {
     },
     getPodLog() {
       var that = this;
-      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/log')
+      axios.get('/api/k8s/pipelines/' + this.pipelineName + '/log')
           .then(function (response) {
             console.log(response.data);
             that.logContext = response.data.data;

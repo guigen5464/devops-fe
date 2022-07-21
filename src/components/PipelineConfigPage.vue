@@ -3,6 +3,7 @@
     {{ pipelineName }}
     <div id="stages-div">
       <div v-for="stage in stages.stages" :key="stage">
+        <input type="text" class="stageName" v-model="stage.name"/>
         <div v-for="branch in stage.branches" :key="branch">
           <div v-for="step in branch.steps" :key="step">
             <div v-if="step.name==='git'">
@@ -114,6 +115,10 @@ div#addStepDiv {
   background: #eeedf0;
   width: 80%;
   margin: auto;
+}
+
+input.stageName {
+  margin-left: 10%;
 }
 
 </style>
