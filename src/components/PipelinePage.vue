@@ -31,9 +31,13 @@
       </tr>
       </tbody>
     </table>
-    <button id="create-pipeline-button" @click="create">
-      新建
-    </button>
+    <div id="create-pipeline-name-div">
+      <label for="create-pipeline-name">名称: </label>
+      <input id="create-pipeline-name" type="text" placeholder="流水线名称" v-model="createPipelineName">
+      <button id="create-pipeline-name-button" @click="create">
+        新建
+      </button>
+    </div>
   </div>
 </template>
 
@@ -43,7 +47,8 @@ import axios from 'axios';
 export default {
   data() {
     return {
-      pipelines: []
+      pipelines: [],
+      createPipelineName: '',
     }
   },
   mounted() {
@@ -60,7 +65,16 @@ export default {
   },
   methods: {
     create() {
-      console.log("create... method not completed.");
+      axios.post('/api/jenkins/pipelines',
+          {
+            name: this.createPipelineName
+          })
+          .then(function (response) {
+            console.log(response.data);
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
     }
   },
 }

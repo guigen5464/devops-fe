@@ -4,7 +4,7 @@
     <h3>Shell</h3>
     <div class="textareaDiv">
       <textarea class="shellTextarea"
-                v-model="Object.values(step.args.argMap)[0]"
+                v-model="step.args.argMap['<anonymous>']"
                 @change="logChange()">
       </textarea>
     </div>

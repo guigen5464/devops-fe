@@ -1,20 +1,33 @@
 <template>
   <div id="pipeline-config-div">
     {{ pipelineName }}
-    <div v-for="stage in stages.stages" :key="stage">
-      <div v-for="branch in stage.branches" :key="branch">
-        <div v-for="step in branch.steps" :key="step">
-          <div v-if="step.name==='git'">
-            <git-step-page :step="step"></git-step-page>
-          </div>
-          <div v-else-if="step.name==='echo'">
-            <echo-step-page :step="step"></echo-step-page>
-            <!--            <echo-step-page v-model="step"></echo-step-page>-->
-          </div>
-          <div v-else-if="step.name==='sh'">
-            <shell-step-page :step="step"></shell-step-page>
+    <div id="stages-div">
+      <div v-for="stage in stages.stages" :key="stage">
+        <div v-for="branch in stage.branches" :key="branch">
+          <div v-for="step in branch.steps" :key="step">
+            <div v-if="step.name==='git'">
+              <git-step-page :step="step"></git-step-page>
+            </div>
+            <div v-else-if="step.name==='echo'">
+              <echo-step-page :step="step"></echo-step-page>
+              <!--            <echo-step-page v-model="step"></echo-step-page>-->
+            </div>
+            <div v-else-if="step.name==='sh'">
+              <shell-step-page :step="step"></shell-step-page>
+            </div>
           </div>
         </div>
+      </div>
+      <div id="addStepDiv">
+        <select id="addStepTypeOption" v-model="addStepType">
+          <option value="" selected disabled>请选择</option>
+          <option value="echo">echo</option>
+          <option value="sh">shell</option>
+          <option value="git">git</option>
+        </select>
+        <button id="addStepButton" @click="addStep()">
+          添加步骤
+        </button>
       </div>
     </div>
     <div>
@@ -38,7 +51,10 @@ export default {
   },
   data() {
     return {
-      stages: {},
+      stages: {
+        stages: []
+      },
+      addStepType: '',
     }
   },
   mounted() {
@@ -46,7 +62,7 @@ export default {
 
     axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/config/stages')
         .then(function (response) {
-          console.log(response.data);
+          // console.log(response.data);
           that.stages = response.data;
         })
         .catch(function (error) {
@@ -54,22 +70,33 @@ export default {
         });
   },
   methods: {
-    create() {
-      console.log("create... method not completed.");
-    },
     saveStages() {
-      console.log('abc');
-      console.log(this.stages);
-      console.log(JSON.stringify(this.stages));
-
       axios.put('/api/jenkins/pipelines/' + this.pipelineName + '/config/stages',
           this.stages)
-          .then(function (response) {
-            console.log(response.data);
+          .then(function () {
+            // console.log(response.data);
           })
           .catch(function (error) {
             console.log(error);
           });
+    },
+    addStep() {
+      const stage = {
+        name: 'New Stage',
+        branches: [
+          {
+            steps: [
+              {
+                name: this.addStepType,
+                args: {
+                  argMap: {}
+                }
+              }
+            ]
+          }
+        ]
+      };
+      this.stages.stages.push(stage);
     }
   },
 }
@@ -80,6 +107,13 @@ button#savePipelineConfig {
   width: 100px;
   height: 40px;
   background: #6ea8f0;
+}
+
+
+div#addStepDiv {
+  background: #eeedf0;
+  width: 80%;
+  margin: auto;
 }
 
 </style>
