@@ -65,7 +65,7 @@ export default {
 
     axios.get('/api/jenkins/pipelines')
         .then(function (response) {
-          console.log(response.data.data);
+          // console.log(response.data.data);
           that.pipelines = response.data.data;
         })
         .catch(function (error) {
@@ -79,7 +79,10 @@ export default {
             name: this.createPipelineName
           })
           .then(function (response) {
-            console.log(response.data);
+            // console.log(response.status);
+            if (response.status === 200) {
+              window.location.reload();
+            }
           })
           .catch(function (error) {
             console.log(error);

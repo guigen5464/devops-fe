@@ -1,7 +1,5 @@
 <template>
   <div class="echoDiv">
-    <h3>Echo</h3>
-
     <div class="textareaDiv">
       <textarea class="echoTextarea"
                 v-model="step.args.argMap['<anonymous>']"
@@ -26,6 +24,7 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/css/step.css";
 
 div.echoDiv {
   background: #eeedf0;

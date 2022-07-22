@@ -1,7 +1,7 @@
 <template>
   <div class="gitDiv">
     <!--    {{ step }}-->
-    <h3>Git</h3>
+
     <div>
       <label>
         credentials:
@@ -18,15 +18,22 @@
 </template>
 
 <script>
+
 export default {
   name: "GitStepPage",
   props: {
     step: Object,
   },
+  data() {
+    return {
+      stepName: 'Git'
+    }
+  },
 }
 </script>
 
 <style scoped>
+@import "@/assets/css/step.css";
 
 div.gitDiv {
   background: #eeedf0;

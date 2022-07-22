@@ -3,7 +3,7 @@ import {createRouter, createWebHistory} from "vue-router";
 import HomePage from "@/components/HomePage";
 import LoginPage from "@/components/login/LoginPage";
 import UserListPage from "@/components/UserListPage";
-import PipelinePage from "@/components/PipelinePage";
+import PipelinePage from "@/components/pipeline/PipelinePage";
 import PipelineConfigPage from "@/components/PipelineConfigPage";
 import PipelineDeployPage from "@/components/PipelineDeployPage";
 import PipelineBuildPage from "@/components/PipelineBuildPage";

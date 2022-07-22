@@ -5,15 +5,18 @@
       <div v-for="stage in stages.stages" :key="stage">
         <input type="text" class="stageName" v-model="stage.name"/>
         <div v-for="branch in stage.branches" :key="branch">
-          <div v-for="step in branch.steps" :key="step">
+          <div v-for="(step,index) in branch.steps" :key="step">
             <div v-if="step.name==='git'">
+              <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'git'"></step-head-page>
               <git-step-page :step="step"></git-step-page>
             </div>
             <div v-else-if="step.name==='echo'">
+              <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'echo'"></step-head-page>
               <echo-step-page :step="step"></echo-step-page>
               <!--            <echo-step-page v-model="step"></echo-step-page>-->
             </div>
             <div v-else-if="step.name==='sh'">
+              <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'shell'"></step-head-page>
               <shell-step-page :step="step"></shell-step-page>
             </div>
           </div>
@@ -44,9 +47,10 @@ import axios from 'axios';
 import GitStepPage from "@/components/step/GitStepPage";
 import EchoStepPage from "@/components/step/EchoStepPage";
 import ShellStepPage from "@/components/step/ShellStepPage";
+import StepHeadPage from "@/components/step/StepHeadPage";
 
 export default {
-  components: {ShellStepPage, EchoStepPage, GitStepPage},
+  components: {StepHeadPage, ShellStepPage, EchoStepPage, GitStepPage},
   props: {
     pipelineName: String,
   },

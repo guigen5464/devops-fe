@@ -1,7 +1,5 @@
 <template>
   <div class="shellDiv">
-    <!--    {{ step }}-->
-    <h3>Shell</h3>
     <div class="textareaDiv">
       <textarea class="shellTextarea"
                 v-model="step.args.argMap['<anonymous>']"
@@ -28,6 +26,7 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/css/step.css";
 
 div.shellDiv {
   background: #eeedf0;
