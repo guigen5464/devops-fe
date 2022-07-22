@@ -1,4 +1,5 @@
 <template>
+  <common-page></common-page>
   <div id="pipeline-config-div">
     {{ pipelineName }}
     <div id="stages-div">
@@ -44,13 +45,15 @@
 
 <script>
 import axios from 'axios';
+import {redirectToPipeline} from "@/route-forward";
 import GitStepPage from "@/components/step/GitStepPage";
 import EchoStepPage from "@/components/step/EchoStepPage";
 import ShellStepPage from "@/components/step/ShellStepPage";
 import StepHeadPage from "@/components/step/StepHeadPage";
+import CommonPage from "@/components/common/CommonPage";
 
 export default {
-  components: {StepHeadPage, ShellStepPage, EchoStepPage, GitStepPage},
+  components: {CommonPage, StepHeadPage, ShellStepPage, EchoStepPage, GitStepPage},
   props: {
     pipelineName: String,
   },
@@ -78,8 +81,10 @@ export default {
     saveStages() {
       axios.put('/api/jenkins/pipelines/' + this.pipelineName + '/config/stages',
           this.stages)
-          .then(function () {
-            // console.log(response.data);
+          .then(function (response) {
+            if (response.status === 200) {
+              redirectToPipeline();
+            }
           })
           .catch(function (error) {
             console.log(error);
