@@ -46,6 +46,7 @@
               <span>{{ step.displayName }}</span>
               <span>{{ step.result }}</span>
               <span>{{ step.state }}</span>
+              <span> <button @click="showStepLog(step.runId, step.nodeId, step.id)">查看日志</button> </span>
             </div>
           </template>
         </div>
@@ -72,6 +73,7 @@ export default {
       runs: [],
       nodes: [],
       steps: [],
+      // stepLog: '',
     }
   },
   mounted() {
@@ -104,6 +106,18 @@ export default {
           .then(function (response) {
             console.log(response.data.data);
             that.steps = response.data.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+    },
+    showStepLog(runId, nodeId, stepId) {
+      const that = this;
+      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes/' + nodeId + '/steps/' + stepId + '/log', {})
+          .then(function (response) {
+            console.log(response.data.data);
+            // that.stepLog = response.data.data;
+            that.logContext = response.data.data;
           })
           .catch(function (error) {
             console.log(error);
@@ -144,6 +158,8 @@ button#buildPipelineButton, button#getPipelineLogButton {
 textarea#buildLogTextArea {
   width: 80%;
   height: 600px;
+  background: black;
+  color: white;
 }
 
 #build-history span {
