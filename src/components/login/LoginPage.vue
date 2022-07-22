@@ -36,7 +36,10 @@ export default {
         passwd: that.passwd
       })
           .then(function (response) {
-            console.log(response);
+            console.log(response.data);
+            if (response.data.user != null) {
+              that.$router.push({name: 'homePage'})
+            }
           })
           .catch(function (error) {
             console.log(that.username);

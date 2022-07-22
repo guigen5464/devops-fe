@@ -1,7 +1,7 @@
 import {createApp} from 'vue'
 import {createRouter, createWebHistory} from "vue-router";
 import HomePage from "@/components/HomePage";
-import LoginPage from "@/components/LoginPage";
+import LoginPage from "@/components/login/LoginPage";
 import UserListPage from "@/components/UserListPage";
 import PipelinePage from "@/components/PipelinePage";
 import PipelineConfigPage from "@/components/PipelineConfigPage";
@@ -15,6 +15,7 @@ import PipelineBuildPage from "@/components/PipelineBuildPage";
 const routes = [
     {
         path: '/',
+        name: 'homePage',
         components: {
             default: HomePage,
             // // LeftSidebar: LeftSidebar 的缩写
@@ -23,7 +24,11 @@ const routes = [
             // RightSidebar,
         },
     },
-    {path: '/login', component: LoginPage},
+    {
+        path: '/login',
+        name: 'loginPage',
+        component: LoginPage
+    },
     {path: '/users', component: UserListPage},
     {
         path: '/pipelines',
