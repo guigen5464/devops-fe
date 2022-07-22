@@ -32,6 +32,7 @@ const routes = [
     {path: '/users', component: UserListPage},
     {
         path: '/pipelines',
+        name: 'pipelinePage',
         component: PipelinePage
     },
     {

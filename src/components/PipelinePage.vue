@@ -1,4 +1,5 @@
 <template>
+  <common-page></common-page>
   <div id="pipeline-list-div">
     <table id="pipeline-list-table">
       <thead>
@@ -49,8 +50,10 @@
 
 <script>
 import axios from 'axios';
+import CommonPage from "@/components/common/CommonPage";
 
 export default {
+  components: {CommonPage},
   data() {
     return {
       pipelines: [],

@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <common-page></common-page>
-  </div>
+  <common-page></common-page>
   <div>Home</div>
 </template>
 

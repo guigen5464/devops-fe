@@ -1,13 +1,17 @@
 <template>
-  <login-check-page></login-check-page>
+  <div>
+    <login-check-page></login-check-page>
+    <header-page></header-page>
+  </div>
 </template>
 
 <script>
 import LoginCheckPage from "@/components/login/LoginCheckPage";
+import HeaderPage from "@/components/HeaderPage";
 
 export default {
   name: "CommonPage",
-  components: {LoginCheckPage}
+  components: {HeaderPage, LoginCheckPage}
 }
 </script>
 
