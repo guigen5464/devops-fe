@@ -6,6 +6,7 @@ import UserListPage from "@/components/UserListPage";
 import PipelinePage from "@/components/PipelinePage";
 import PipelineConfigPage from "@/components/PipelineConfigPage";
 import PipelineDeployPage from "@/components/PipelineDeployPage";
+import PipelineBuildPage from "@/components/PipelineBuildPage";
 
 
 // 2. 定义一些路由
@@ -32,6 +33,12 @@ const routes = [
         path: '/pipelines/:pipelineName/config',
         name: 'pipelineConfigPage',
         component: PipelineConfigPage,
+        props: true
+    },
+    {
+        path: '/pipelines/:pipelineName/build',
+        name: 'pipelineBuildPage',
+        component: PipelineBuildPage,
         props: true
     },
     {

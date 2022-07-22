@@ -2,12 +2,6 @@
   <div id="deploy-div">
     {{ pipelineName }}
     <div>
-      <button id="startCompile" @click="buildPipeline()">
-        构建流水线
-      </button>
-      <button id="getCompileLog" @click="getBuildLog()">
-        查看构建日志
-      </button>
       <button id="startDeploy" @click="deployPods()">
         开始部署
       </button>
@@ -39,26 +33,6 @@ export default {
     }
   },
   methods: {
-    buildPipeline() {
-      axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/build', {})
-          .then(function () {
-            // console.log(response.data);
-          })
-          .catch(function (error) {
-            console.log(error);
-          });
-    },
-    getBuildLog() {
-      var that = this;
-      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/last_log')
-          .then(function (response) {
-            console.log(response.data);
-            that.logContext = response.data.data;
-          })
-          .catch(function (error) {
-            console.log(error);
-          });
-    },
     deployPods() {
       axios.post('/api/k8s/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
