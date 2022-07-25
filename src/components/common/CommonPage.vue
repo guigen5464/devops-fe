@@ -7,7 +7,7 @@
 
 <script>
 import LoginCheckPage from "@/components/login/LoginCheckPage";
-import HeaderPage from "@/components/HeaderPage";
+import HeaderPage from "@/components/common/HeaderPage";
 
 export default {
   name: "CommonPage",

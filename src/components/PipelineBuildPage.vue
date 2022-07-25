@@ -1,4 +1,5 @@
 <template>
+  <common-page></common-page>
   <div id="build-div">
     {{ pipelineName }}
     <div>
@@ -62,8 +63,10 @@
 
 <script>
 import axios from 'axios';
+import CommonPage from "@/components/common/CommonPage";
 
 export default {
+  components: {CommonPage},
   props: {
     pipelineName: String,
   },
