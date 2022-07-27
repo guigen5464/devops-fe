@@ -11,6 +11,11 @@
         登录
       </button>
     </div>
+    <div>
+      <label>其他方式:</label>
+      <span style="margin: 5px;"><a href="/auth/gitlab">GitLab</a></span>
+      <span style="margin: 5px;"><a href="/login/oauth2/gitee-fe">Gitee</a></span>
+    </div>
   </div>
 </template>
 

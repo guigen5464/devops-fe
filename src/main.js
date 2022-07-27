@@ -7,6 +7,7 @@ import PipelinePage from "@/components/pipeline/PipelinePage";
 import PipelineConfigPage from "@/components/PipelineConfigPage";
 import PipelineDeployPage from "@/components/PipelineDeployPage";
 import PipelineBuildPage from "@/components/PipelineBuildPage";
+import LogoutPage from "@/components/login/LogoutPage";
 
 
 // 2. 定义一些路由
@@ -28,6 +29,11 @@ const routes = [
         path: '/login',
         name: 'loginPage',
         component: LoginPage
+    },
+    {
+        path: '/logout',
+        name: 'logoutPage',
+        component: LogoutPage
     },
     {path: '/users', component: UserListPage},
     {

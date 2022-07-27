@@ -10,6 +10,11 @@
       流水线
       </router-link>
     </span>
+    <span>
+      <router-link :to="{name:'logoutPage'}">
+      登出
+      </router-link>
+    </span>
 
   </div>
 </template>
