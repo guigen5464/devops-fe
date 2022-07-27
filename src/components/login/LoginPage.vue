@@ -55,7 +55,22 @@ export default {
             console.log(that.username);
             console.log(error);
           });
-    }
+    },
+  },
+  mounted() {
+    // 登录验证。如果已经登录跳转到首页
+    const that = this;
+
+    axios.get('/api/user/info')
+        .then(function (response) {
+          console.log(response.data);
+          if (response.data.user != null) {
+            that.$router.push({name: 'homePage'})
+          }
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
   }
 }
 </script>
