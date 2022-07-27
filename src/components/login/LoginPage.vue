@@ -13,8 +13,13 @@
     </div>
     <div>
       <label>其他方式:</label>
-      <span style="margin: 5px;"><a href="/auth/gitlab">GitLab</a></span>
-      <span style="margin: 5px;"><a href="/login/oauth2/gitee-fe">Gitee</a></span>
+      <div>
+        <span style="margin: 5px;"><a href="/auth/gitlab">GitLab</a></span>
+        <span style="margin: 5px;"><a href="/login/oauth2/gitee">Gitee</a></span>
+      </div>
+      <div>
+        <span style="margin: 5px;"><a href="/login/oauth2/gitee-fe">本地前后端对接测试 Gitee</a></span>
+      </div>
     </div>
   </div>
 </template>
