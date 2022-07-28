@@ -4,10 +4,11 @@ import HomePage from "@/components/HomePage";
 import LoginPage from "@/components/login/LoginPage";
 import UserListPage from "@/components/UserListPage";
 import PipelinePage from "@/components/pipeline/PipelinePage";
-import PipelineConfigPage from "@/components/PipelineConfigPage";
+import PipelineConfigPage from "@/components/pipeline/PipelineConfigPage";
 import PipelineDeployPage from "@/components/PipelineDeployPage";
 import PipelineBuildPage from "@/components/PipelineBuildPage";
 import LogoutPage from "@/components/login/LogoutPage";
+import FlowerPage from "@/components/examples/FlowerPage";
 
 
 // 2. 定义一些路由
@@ -57,6 +58,12 @@ const routes = [
         path: '/pipelines/:pipelineName/deploy',
         name: 'pipelineDeployPage',
         component: PipelineDeployPage,
+        props: true
+    },
+    {
+        path: '/flower',
+        name: 'flowerPage',
+        component: FlowerPage,
         props: true
     },
     // {path: '/', component: Home},
