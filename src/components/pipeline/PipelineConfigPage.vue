@@ -46,10 +46,10 @@
 <script>
 import axios from 'axios';
 import {redirectToPipeline} from "@/route-forward";
-import GitStepPage from "@/components/step/GitStepPage";
-import EchoStepPage from "@/components/step/EchoStepPage";
-import ShellStepPage from "@/components/step/ShellStepPage";
-import StepHeadPage from "@/components/step/StepHeadPage";
+import GitStepPage from "@/components/pipeline/step/GitStepPage";
+import EchoStepPage from "@/components/pipeline/step/EchoStepPage";
+import ShellStepPage from "@/components/pipeline/step/ShellStepPage";
+import StepHeadPage from "@/components/pipeline/step/StepHeadPage";
 import CommonPage from "@/components/common/CommonPage";
 
 export default {
