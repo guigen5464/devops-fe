@@ -6,7 +6,11 @@
       <label>
         credentials:
       </label>
-      <input type="text" v-model="step.args.argMap.credentialsId">
+      <select v-model="step.args.argMap.credentialsId">
+        <option v-for="credential in credentials" :key="credential.id" :value="credential.id">
+          {{ credential.id }}
+        </option>
+      </select>
     </div>
     <div>
       <label>
@@ -24,6 +28,8 @@
 
 <script>
 
+import axios from "axios";
+
 export default {
   name: "GitStepPage",
   props: {
@@ -33,7 +39,21 @@ export default {
     return {
       stepName: 'Git',
       showGitHelpTip: false,
+      credentials: [],
     }
+  },
+  mounted() {
+    // 获取证书
+    const that = this;
+
+    axios.get('/api/jenkins/credentials')
+        .then(function (response) {
+          // console.log(response.data);
+          that.credentials = response.data.data;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
   },
   methods: {
     showOrHideGitHelpTip() {
