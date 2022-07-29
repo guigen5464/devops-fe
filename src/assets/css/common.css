@@ -1,0 +1,28 @@
+a.help-button {
+    text-decoration: none;
+    color: black;
+    border-radius: 100%;
+    background-color: #dbdbde;
+    padding: 0;
+    width: 20px;
+    display: inline-block;
+    text-align: center;
+}
+
+.help-button span {
+
+}
+
+.help-tip {
+    background-color: #dbdbde;
+    padding: 5px;
+    margin: 10px;
+}
+
+.show-help-tip {
+    display: block;
+}
+
+.hide-help-tip {
+    display: none;
+}

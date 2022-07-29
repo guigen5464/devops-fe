@@ -113,21 +113,6 @@ export default {
 </script>
 
 <style scoped>
-button#savePipelineConfig {
-  width: 100px;
-  height: 40px;
-  background: #6ea8f0;
-}
-
-
-div#addStepDiv {
-  background: #eeedf0;
-  width: 80%;
-  margin: auto;
-}
-
-input.stageName {
-  margin-left: 10%;
-}
+@import "@/assets/css/pipeline-config.css";
 
 </style>

@@ -12,7 +12,12 @@
       <label>
         url:
       </label>
+      <a @click="showOrHideGitHelpTip()" href="#" class="help-button"
+         title="Gitee链接"><span>?</span></a>
       <input type="text" v-model="step.args.argMap.url">
+      <div id="gitHelpInfo" v-bind:class="[showGitHelpTip ? 'show-help-tip':'hide-help-tip' , 'help-tip']">
+        Git链接。示例：https://gitee.com/guigen-projects/example-fe.git
+      </div>
     </div>
   </div>
 </template>
@@ -26,14 +31,21 @@ export default {
   },
   data() {
     return {
-      stepName: 'Git'
+      stepName: 'Git',
+      showGitHelpTip: false,
     }
   },
+  methods: {
+    showOrHideGitHelpTip() {
+      this.showGitHelpTip = !this.showGitHelpTip;
+    }
+  }
 }
 </script>
 
 <style scoped>
 @import "@/assets/css/step.css";
+@import "@/assets/css/common.css";
 
 div.gitDiv {
   background: #eeedf0;
