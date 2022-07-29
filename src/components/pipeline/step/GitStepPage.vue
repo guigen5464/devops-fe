@@ -21,7 +21,7 @@
            title="Gitee链接"><span>?</span></a>
         <input type="text" v-model="step.args.argMap.url">
         <div id="gitHelpInfo" v-bind:class="[showGitHelpTip ? 'show-help-tip':'hide-help-tip' , 'help-tip']">
-          Git链接。示例：https://gitee.com/guigen-projects/example-fe.git
+          Git链接。示例：https://gitee.com/guigen-projects/example-fe.git or http://gitlab.guigen.work/guigen5464/example-fe.git
         </div>
       </div>
     </div>

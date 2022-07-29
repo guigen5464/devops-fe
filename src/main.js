@@ -6,7 +6,7 @@ import UserListPage from "@/components/UserListPage";
 import PipelinePage from "@/components/pipeline/PipelinePage";
 import PipelineConfigPage from "@/components/pipeline/PipelineConfigPage";
 import PipelineDeployPage from "@/components/PipelineDeployPage";
-import PipelineBuildPage from "@/components/PipelineBuildPage";
+import PipelineBuildPage from "@/components/pipeline/PipelineBuildPage";
 import LogoutPage from "@/components/login/LogoutPage";
 import FlowerPage from "@/components/examples/FlowerPage";
 
