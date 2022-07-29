@@ -96,7 +96,7 @@ export default {
       const that = this;
       axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes', {})
           .then(function (response) {
-            console.log(response.data.data);
+            // console.log(response.data.data);
             that.nodes = response.data.data;
           })
           .catch(function (error) {
@@ -107,7 +107,7 @@ export default {
       const that = this;
       axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes/' + nodeId + '/steps', {})
           .then(function (response) {
-            console.log(response.data.data);
+            // console.log(response.data.data);
             that.steps = response.data.data;
           })
           .catch(function (error) {

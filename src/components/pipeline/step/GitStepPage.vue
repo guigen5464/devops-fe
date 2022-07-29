@@ -2,25 +2,27 @@
   <div class="gitDiv">
     <!--    {{ step }}-->
 
-    <div>
-      <label>
-        credentials:
-      </label>
-      <select v-model="step.args.argMap.credentialsId">
-        <option v-for="credential in credentials" :key="credential.id" :value="credential.id">
-          {{ credential.id }}
-        </option>
-      </select>
-    </div>
-    <div>
-      <label>
-        url:
-      </label>
-      <a @click="showOrHideGitHelpTip()" href="#" class="help-button"
-         title="Gitee链接"><span>?</span></a>
-      <input type="text" v-model="step.args.argMap.url">
-      <div id="gitHelpInfo" v-bind:class="[showGitHelpTip ? 'show-help-tip':'hide-help-tip' , 'help-tip']">
-        Git链接。示例：https://gitee.com/guigen-projects/example-fe.git
+    <div id="gitStepContent">
+      <div>
+        <label>
+          credentials:
+        </label>
+        <select v-model="step.args.argMap.credentialsId">
+          <option v-for="credential in credentials" :key="credential.id" :value="credential.id">
+            {{ credential.id }}
+          </option>
+        </select>
+      </div>
+      <div>
+        <label>
+          url:
+        </label>
+        <a @click="showOrHideGitHelpTip()" href="#" class="help-button"
+           title="Gitee链接"><span>?</span></a>
+        <input type="text" v-model="step.args.argMap.url">
+        <div id="gitHelpInfo" v-bind:class="[showGitHelpTip ? 'show-help-tip':'hide-help-tip' , 'help-tip']">
+          Git链接。示例：https://gitee.com/guigen-projects/example-fe.git
+        </div>
       </div>
     </div>
   </div>
@@ -66,6 +68,7 @@ export default {
 <style scoped>
 @import "@/assets/css/step.css";
 @import "@/assets/css/common.css";
+@import "@/assets/css/git-step.css";
 
 div.gitDiv {
   background: #eeedf0;

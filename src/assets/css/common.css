@@ -26,3 +26,9 @@ a.help-button {
 .hide-help-tip {
     display: none;
 }
+
+button {
+    width: 100px;
+    height: 40px;
+    background: #6ea8f0;
+}
