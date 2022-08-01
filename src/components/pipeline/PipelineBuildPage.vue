@@ -20,6 +20,7 @@
               <span>{{ node.displayName }}</span>
               <span>{{ node.result }}</span>
               <span>{{ node.state }}</span>
+              <span> <button>展示步骤</button> </span>
               <template v-for="step in node.steps" :key="step.id">
                 <div style="background-color: darkgrey">
                   <span>{{ step.id }}</span>
@@ -29,7 +30,6 @@
                   <span> <button @click="showStepLog(step.runId, step.nodeId, step.id)">查看日志</button> </span>
                 </div>
               </template>
-              <span> <button>展示步骤</button> </span>
             </div>
           </template>
         </div>
