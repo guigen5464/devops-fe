@@ -7,6 +7,7 @@
         <td>name</td>
         <td>编辑</td>
         <td>构建</td>
+        <td>构建历史</td>
         <td>部署</td>
       </tr>
       </thead>
@@ -23,8 +24,8 @@
           </router-link>
         </td>
         <td>
-          <router-link :to="{name:'pipelineBuildPage', params:{pipelineName: pipeline.name}}">
-            构建
+          <router-link :to="{name:'pipelineBuildHistoryPage', params:{pipelineName: pipeline.name}}">
+            运行历史
           </router-link>
         </td>
         <td>

@@ -9,20 +9,7 @@
       <button id="getPipelineLogButton" @click="getPipelineLog()">
         查看构建日志
       </button>
-      <div id="build-history">
-        <div>
-          构建历史
-        </div>
-        <div>
-          <template v-for="run in runs" :key="run.id">
-            <div>
-              <span>{{ run.id }}</span>
-              <span>{{ run.state }}</span>
-              <span>{{ run.endTime }}</span>
-              <span> <button @click="showNodes(run.id)">展示节点</button> </span>
-            </div>
-          </template>
-        </div>
+      <div id="build-info">
         <div id="nodes">
           <div>
             nodes
@@ -33,21 +20,16 @@
               <span>{{ node.displayName }}</span>
               <span>{{ node.result }}</span>
               <span>{{ node.state }}</span>
-              <span> <button @click="showSteps(node.runId, node.id)">展示步骤</button> </span>
-            </div>
-          </template>
-        </div>
-        <div id="steps">
-          <div>
-            steps
-          </div>
-          <template v-for="step in steps" :key="step.id">
-            <div>
-              <span>{{ step.id }}</span>
-              <span>{{ step.displayName }}</span>
-              <span>{{ step.result }}</span>
-              <span>{{ step.state }}</span>
-              <span> <button @click="showStepLog(step.runId, step.nodeId, step.id)">查看日志</button> </span>
+              <template v-for="step in node.steps" :key="step.id">
+                <div style="background-color: darkgrey">
+                  <span>{{ step.id }}</span>
+                  <span>{{ step.displayName }}</span>
+                  <span>{{ step.result }}</span>
+                  <span>{{ step.state }}</span>
+                  <span> <button @click="showStepLog(step.runId, step.nodeId, step.id)">查看日志</button> </span>
+                </div>
+              </template>
+              <span> <button>展示步骤</button> </span>
             </div>
           </template>
         </div>
@@ -69,11 +51,11 @@ export default {
   components: {CommonPage},
   props: {
     pipelineName: String,
+    buildId: String,
   },
   data() {
     return {
       logContext: '',
-      runs: [],
       nodes: [],
       steps: [],
       // stepLog: '',
@@ -81,34 +63,24 @@ export default {
   },
   mounted() {
     const that = this;
-
-    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs')
+    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId + '/nodes', {})
         .then(function (response) {
-          // console.log(response.data);
-          that.runs = response.data.data;
+          // console.log(response.data.data);
+          that.nodes = response.data.data;
+          for (let i = 0; i < that.nodes.length; i++) {
+            that.showSteps(that.buildId, that.nodes[i].id, that.nodes[i]);
+          }
         })
         .catch(function (error) {
           console.log(error);
         });
   },
   methods: {
-    showNodes(runId) {
-      const that = this;
-      axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes', {})
-          .then(function (response) {
-            // console.log(response.data.data);
-            that.nodes = response.data.data;
-          })
-          .catch(function (error) {
-            console.log(error);
-          });
-    },
-    showSteps(runId, nodeId) {
-      const that = this;
+    showSteps(runId, nodeId, node) {
       axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes/' + nodeId + '/steps', {})
-          .then(function (response) {
-            // console.log(response.data.data);
-            that.steps = response.data.data;
+          .then((response) => {
+            node.steps = response.data.data;
+            return response.data.data
           })
           .catch(function (error) {
             console.log(error);

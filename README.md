@@ -1,30 +1,15 @@
 # devops-fe
 
-## Project setup
-```
-npm install
-```
-
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
-
 ## COMMAND
 
 npm install vue-router
 npm install axios
+npm install moment
+
+
+## Reference
+
+http://momentjs.cn/
+
+http://www.axios-js.com/
 

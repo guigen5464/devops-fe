@@ -9,6 +9,7 @@ import PipelineDeployPage from "@/components/pipeline/PipelineDeployPage";
 import PipelineBuildPage from "@/components/pipeline/PipelineBuildPage";
 import LogoutPage from "@/components/login/LogoutPage";
 import FlowerPage from "@/components/examples/FlowerPage";
+import PipelineBuildHistoryPage from "@/components/pipeline/PipelineBuildHistoryPage";
 
 
 // 2. 定义一些路由
@@ -49,9 +50,15 @@ const routes = [
         props: true
     },
     {
-        path: '/pipelines/:pipelineName/build',
+        path: '/pipelines/:pipelineName/build/:buildId',
         name: 'pipelineBuildPage',
         component: PipelineBuildPage,
+        props: true
+    },
+    {
+        path: '/pipelines/:pipelineName/build_history',
+        name: 'pipelineBuildHistoryPage',
+        component: PipelineBuildHistoryPage,
         props: true
     },
     {
