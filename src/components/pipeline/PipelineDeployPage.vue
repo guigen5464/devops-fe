@@ -40,18 +40,12 @@ export default {
       axios.post('/api/k8s/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     removePods() {
       axios.delete('/api/k8s/pipelines/' + this.pipelineName + '/deploy', {})
           .then(function (response) {
             console.log(response.data);
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     getPodLog() {
@@ -60,9 +54,6 @@ export default {
           .then(function (response) {
             console.log(response.data);
             that.logContext = response.data.data;
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
   },

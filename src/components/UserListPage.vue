@@ -29,9 +29,6 @@ export default {
         .then(function (response) {
           console.log(response.data.data);
           that.users = response.data.data;
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   },
 }

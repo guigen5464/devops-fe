@@ -50,10 +50,6 @@ export default {
             if (response.data.user != null) {
               that.$router.push({name: 'homePage'})
             }
-          })
-          .catch(function (error) {
-            console.log(that.username);
-            console.log(error);
           });
     },
   },
@@ -67,9 +63,6 @@ export default {
           if (response.data.user != null) {
             that.$router.push({name: 'homePage'})
           }
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   }
 }

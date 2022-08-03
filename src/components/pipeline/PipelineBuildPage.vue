@@ -10,34 +10,54 @@
         查看构建日志
       </button>
       <div id="build-info">
-        <div id="nodes">
-          <div>
-            nodes
-          </div>
-          <template v-for="node in nodes" :key="node.id">
+        <template v-for="node in nodes" :key="node.id">
+          <div class="stageDiv">
             <div>
-              <span>{{ node.id }}</span>
-              <span>{{ node.displayName }}</span>
-              <span>{{ node.result }}</span>
-              <span>{{ node.state }}</span>
-              <span> <button>展示步骤</button> </span>
-              <template v-for="step in node.steps" :key="step.id">
-                <div style="background-color: darkgrey">
-                  <span>{{ step.id }}</span>
-                  <span>{{ step.displayName }}</span>
-                  <span>{{ step.result }}</span>
-                  <span>{{ step.state }}</span>
-                  <span> <button @click="showStepLog(step.runId, step.nodeId, step.id)">查看日志</button> </span>
-                </div>
-              </template>
+              <table class="stage-table">
+                <tr>
+                  <td>ID</td>
+                  <td>{{ node.id }}</td>
+                </tr>
+                <tr>
+                  <td>名称</td>
+                  <td>{{ node.displayName }}</td>
+                </tr>
+                <tr>
+                  <td>结果</td>
+                  <td>{{ node.result }}</td>
+                </tr>
+                <tr>
+                  <td>状态</td>
+                  <td>{{ node.state }}</td>
+                </tr>
+              </table>
             </div>
+            <a class="display-log" href="#" @click="displayBuildLog(node.steps)">日志</a>
+          </div>
+        </template>
+      </div>
+      <div id="build-log-div">
+        <div id="build-log-steps-div">
+          <template v-for="step in steps" :key="step.id">
+            <div>
+              <a href="#" @click="showStepLog(step.runId, step.nodeId, step.id)">
+                {{ step.displayName }}
+              </a>
+            </div>
+            <!--            <div style="background-color: darkgrey">-->
+            <!--              <span>{{ step.id }}</span>-->
+            <!--              <span>{{ step.displayName }}</span>-->
+            <!--              <span>{{ step.result }}</span>-->
+            <!--              <span>{{ step.state }}</span>-->
+            <!--              <span> <button >查看日志</button> </span>-->
+            <!--            </div>-->
           </template>
         </div>
-      </div>
-      <div>
-        <textarea id="buildLogTextArea" :value="logContext" readonly>
+        <div id="build-log-textarea-div">
+          <textarea id="buildLogTextArea" :value="logContext" readonly>
 
-        </textarea>
+          </textarea>
+        </div>
       </div>
     </div>
   </div>
@@ -63,16 +83,13 @@ export default {
   },
   mounted() {
     const that = this;
-    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId + '/nodes', {})
+    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId + '/nodes123', {})
         .then(function (response) {
           // console.log(response.data.data);
           that.nodes = response.data.data;
           for (let i = 0; i < that.nodes.length; i++) {
             that.showSteps(that.buildId, that.nodes[i].id, that.nodes[i]);
           }
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   },
   methods: {
@@ -81,10 +98,10 @@ export default {
           .then((response) => {
             node.steps = response.data.data;
             return response.data.data
-          })
-          .catch(function (error) {
-            console.log(error);
           });
+    },
+    displayBuildLog(steps) {
+      this.steps = steps;
     },
     showStepLog(runId, nodeId, stepId) {
       const that = this;
@@ -93,18 +110,12 @@ export default {
             console.log(response.data.data);
             // that.stepLog = response.data.data;
             that.logContext = response.data.data;
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     buildPipeline() {
       axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/build', {})
           .then(function () {
             // console.log(response.data);
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     getPipelineLog() {
@@ -113,9 +124,6 @@ export default {
           .then(function (response) {
             console.log(response.data);
             that.logContext = response.data.data;
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
   },
@@ -123,22 +131,13 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/css/pipeline-build.css";
+
 button#buildPipelineButton, button#getPipelineLogButton {
   width: 100px;
   height: 40px;
   background: #6ea8f0;
   margin: 15px;
-}
-
-textarea#buildLogTextArea {
-  width: 80%;
-  height: 600px;
-  background: black;
-  color: white;
-}
-
-#build-history span {
-  margin: 5px;
 }
 
 </style>

@@ -19,9 +19,6 @@ export default {
           if (response.data.user == null) {
             that.$router.push({name: 'loginPage'})
           }
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   },
 }

@@ -67,9 +67,6 @@ export default {
         .then(function (response) {
           // console.log(response.data);
           that.runs = response.data.data;
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   },
   methods: {
@@ -78,9 +75,6 @@ export default {
       axios.post('/api/jenkins/pipelines/' + this.pipelineName + '/build', {})
           .then(function () {
             // console.log(response.data);
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
   },

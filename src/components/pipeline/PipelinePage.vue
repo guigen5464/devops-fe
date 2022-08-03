@@ -84,9 +84,6 @@ export default {
             if (response.status === 200) {
               window.location.reload();
             }
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     }
   },

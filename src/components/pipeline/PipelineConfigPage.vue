@@ -130,18 +130,12 @@ export default {
               that.tools.tools[toolKey] = responseTools.tools[toolKey];
             }
           }
-        })
-        .catch(function (error) {
-          console.log(error);
         });
     // 获取工具配置
     axios.get('/api/jenkins/tools')
         .then(function (response) {
           console.log(response.data);
           that.toolsConfigs = response.data.data;
-        })
-        .catch(function (error) {
-          console.log(error);
         });
   },
   methods: {
@@ -156,9 +150,6 @@ export default {
             if (response.status === 200) {
               redirectToPipeline();
             }
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     addStep() {
@@ -189,9 +180,6 @@ export default {
             if (response.status === 200) {
               window.location.reload();
             }
-          })
-          .catch(function (error) {
-            console.log(error);
           });
     },
     addTool(toolName, toolVersion) {
