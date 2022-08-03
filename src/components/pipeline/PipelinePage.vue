@@ -24,7 +24,8 @@
           </router-link>
         </td>
         <td>
-          <router-link :to="{name:'pipelineBuildHistoryPage', params:{pipelineName: pipeline.name}}">
+          <router-link
+              :to="{name:'pipelineBuildHistoryPage', params:{pipelineName: pipeline.name}}">
             运行历史
           </router-link>
         </td>

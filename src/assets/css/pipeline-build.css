@@ -1,15 +1,19 @@
+div#build-info, div#build-steps {
+    background-color: #ccc;
+    display: inline-block;
+}
+
+div#build-info {
+    width: 20%;
+}
+
+div#build-steps {
+    width: 80%;
+}
 
 div.stageDiv {
     display: inline-block;
     width: 400px;
-}
-
-div#build-info {
-    overflow: auto;
-}
-
-table.stage-table {
-    border: 2px #3c1345;
 }
 
 a.display-log {

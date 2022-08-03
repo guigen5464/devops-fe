@@ -1,15 +1,30 @@
 <template>
   <common-page></common-page>
   <div id="build-div">
-    {{ pipelineName }}
     <div>
-      <button id="buildPipelineButton" @click="buildPipeline()">
-        构建流水线
-      </button>
-      <button id="getPipelineLogButton" @click="getPipelineLog()">
-        查看构建日志
-      </button>
       <div id="build-info">
+        <div>
+          <span>#{{ run.id }}</span>&nbsp;
+          <span>{{ run.result }}</span>
+        </div>
+        <table>
+          <tr>
+            <td>开始时间</td>
+            <td>{{ formatDate(run.startTime) }}</td>
+          </tr>
+          <tr>
+            <td>持续时间</td>
+            <td>{{ run.durationInMillis / 1000 }}秒</td>
+          </tr>
+        </table>
+<!--        <button id="buildPipelineButton" @click="buildPipeline()">-->
+<!--          构建流水线-->
+<!--        </button>-->
+<!--        <button id="getPipelineLogButton" @click="getPipelineLog()">-->
+<!--          查看构建日志-->
+<!--        </button>-->
+      </div>
+      <div id="build-steps">
         <template v-for="node in nodes" :key="node.id">
           <div class="stageDiv">
             <div>
@@ -66,6 +81,7 @@
 <script>
 import axios from 'axios';
 import CommonPage from "@/components/common/CommonPage";
+import formatDate from "@/assets/js/common";
 
 export default {
   components: {CommonPage},
@@ -75,6 +91,7 @@ export default {
   },
   data() {
     return {
+      run: Object,
       logContext: '',
       nodes: [],
       steps: [],
@@ -83,7 +100,12 @@ export default {
   },
   mounted() {
     const that = this;
-    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId + '/nodes123', {})
+    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId, {})
+        .then(function (response) {
+          // console.log(response.data.data);
+          that.run = response.data;
+        });
+    axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + this.buildId + '/nodes', {})
         .then(function (response) {
           // console.log(response.data.data);
           that.nodes = response.data.data;
@@ -93,6 +115,7 @@ export default {
         });
   },
   methods: {
+    formatDate,
     showSteps(runId, nodeId, node) {
       axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/runs/' + runId + '/nodes/' + nodeId + '/steps', {})
           .then((response) => {
