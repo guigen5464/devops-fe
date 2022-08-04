@@ -8,9 +8,10 @@ import axios from 'axios';
 export default {
   name: "LogoutPage",
   mounted() {
+    const that = this;
     axios.post('/api/logout').then((response) => {
       if (response.status === 200) {
-        window.location.reload();
+        that.$router.push({name: 'loginPage'})
       }
     })
   }
