@@ -1,0 +1,102 @@
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.login-body {
+    background-color: #eeedf0;
+    min-height: 100%;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+#login-page {
+    max-width: 680px;
+    height: 600px;
+    margin: auto;
+    vertical-align: center;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+}
+
+.login-container {
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    position: relative;
+    max-width: 460px;
+    margin: auto;
+    top: 120px;
+    box-shadow: 4px 4px 20px #c2bfbf;
+}
+
+.login-container form div.login-line {
+    background-color: white;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 80px;
+    /*text-align: center;*/
+}
+
+.login-container form div input,
+.login-container form div button,
+.login-container form div label,
+.login-container form div span {
+    margin: 5px 0;
+}
+
+.login-container form div.login-switch {
+    padding-bottom: 20px;
+}
+
+.login-container form div.login-switch a {
+    margin-right: 20px;
+    font-size: 20px;
+}
+
+.login-container form div input,
+.login-container form div button {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+.login-container form div input {
+    line-height: 30px;
+}
+
+.login-container form div button {
+    height: 30px;
+}
+
+.login-container form div.other-way-label {
+    display: inline-block;
+    left: 0;
+    vertical-align: middle;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.login-container form div.other-way-content {
+    display: inline-block;
+    right: 0;
+    position: relative;
+    float: right;
+    vertical-align: middle;
+    font-size: 16px;
+
+}
+
+.login-container form div.other-way a {
+    padding: 5px;
+}
+
+
+.login-container form div.other-way img {
+    width: 24px;
+    height: 24px;
+}
+

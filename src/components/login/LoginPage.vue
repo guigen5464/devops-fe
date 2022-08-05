@@ -1,27 +1,45 @@
 <template>
-  <div id="login-div">
-    <div>
-      <input id="username" type="text" placeholder="用户名" v-model="username">
-    </div>
-    <div>
-      <input id="passwd" type="text" placeholder="密码" v-model="passwd">
-    </div>
-    <div>
-      <button id="login-button" @click="login">
-        登录
-      </button>
-    </div>
-    <div>
-      <label>其他方式:</label>
-      <div>
-        <span style="margin: 5px;"><a href="/auth/gitlab">GitLab</a></span>
-        <span style="margin: 5px;"><a href="/login/oauth2/gitee">Gitee</a></span>
-      </div>
-      <div>
-        <span style="margin: 5px;"><a referrerpolicy="same-origin" href="http://127.0.0.1:3000/login/oauth2/gitee-fe">本地前后端对接测试 Gitee</a></span>
+  <div class="login-body">
+    <div id="login-page">
+      <div class="login-container">
+        <form>
+          <div class="login-switch login-line">
+            <a class="login-switch login-switch-account" href="#">账号登陆</a>
+            <a class="login-switch login-switch-phone" href="#">手机号登录</a>
+          </div>
+          <div class="login-line">
+            <input id="username" type="text" placeholder="用户名" v-model="username">
+          </div>
+          <div class="login-line">
+            <input id="passwd" type="text" placeholder="登录密码" v-model="passwd">
+          </div>
+          <div class="login-line">
+            <button id="login-button" @click="login()">
+              登录
+            </button>
+          </div>
+          <div class="other-way login-line">
+            <div class="other-way-label">
+              <label>其他方式</label>
+            </div>
+            <div class="other-way-content">
+              <a href="/auth/gitlab" title="Gitlab">
+                <img src="~@/assets/images/gitlab.png" alt="暂无"/>
+              </a>
+              <a href="/login/oauth2/gitee" title="Gitee">
+                <img src="~@/assets/images/gitee.png" alt="暂无"/>
+              </a>
+              <a referrerpolicy="same-origin" href="http://127.0.0.1:3000/login/oauth2/gitee-fe"
+                 title="本地调试">
+                本地调试
+              </a>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>
+
 </template>
 
 <script>
@@ -31,8 +49,10 @@ export default {
   name: "LoginPage",
   data() {
     return {
-      username: 'testuser',
-      passwd: 'abc',
+      username: '',
+      passwd: '',
+      // username: 'testuser',
+      // passwd: 'abc',
     }
   },
   emits: [
@@ -69,5 +89,6 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/css/login.css";
 
 </style>
