@@ -1,7 +1,7 @@
 <template>
   <div>
     <span class="step-head">{{ stepDisplayName }}</span>
-    <span class="step-close" @click="$emit('remove')">X</span>
+    <Button type="error" :size="'small'" icon="md-close" @click="$emit('remove')"></Button>
   </div>
 </template>
 

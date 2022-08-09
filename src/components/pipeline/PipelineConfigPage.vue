@@ -76,16 +76,16 @@
           <tr>
             <td colspan="2">
               <Button type="info" ghost @click="createCredential()">添加</Button>
-              <Button type="" ghost>取消</Button>
+              <Button type="default" ghost>取消</Button>
             </td>
           </tr>
         </table>
       </div>
     </div>
     <div>
-      <button id="savePipelineConfig" @click="saveConfig()">
+      <Button type="primary" id="savePipelineConfig" @click="saveConfig()">
         保存
-      </button>
+      </Button>
     </div>
   </div>
 </template>
