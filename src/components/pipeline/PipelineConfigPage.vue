@@ -19,7 +19,9 @@
               {{ version }}
             </option>
           </select>
-          <button @click="addTool(toolConfig.name,toolVersion)">添加工具</button>
+          <Button type="info" ghost @click="addTool(toolConfig.name,toolVersion)">
+            添加工具
+          </Button>
         </template>
       </div>
     </div>
@@ -53,9 +55,9 @@
           <option value="sh">shell</option>
           <option value="git">git</option>
         </select>
-        <button id="addStepButton" @click="addStep()">
+        <Button id="addStepButton" type="info" ghost @click="addStep()">
           添加步骤
-        </button>
+        </Button>
       </div>
       <div id="createCredential">
         <table>
@@ -73,8 +75,8 @@
           </tr>
           <tr>
             <td colspan="2">
-              <button @click="createCredential()">添加</button>
-              <button>取消</button>
+              <Button type="info" ghost @click="createCredential()">添加</Button>
+              <Button type="" ghost>取消</Button>
             </td>
           </tr>
         </table>
