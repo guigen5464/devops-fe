@@ -22,6 +22,7 @@
         <td>
           <router-link
               :to="{name:'pipelineBuildHistoryPage', params:{pipelineName: pipeline.name}}">
+            <Icon type="ios-clock-outline" />
             运行历史
           </router-link>
         </td>
@@ -32,9 +33,9 @@
         </td>
         <td>
           <router-link :to="{name:'pipelineConfigPage', params:{pipelineName: pipeline.name}}">
+            <Icon type="md-create" />
             编辑
           </router-link>
-          <Icon type="md-create" />
         </td>
         <!--        <td>{{ pipeline.pipelinename }}</td>-->
         <!--        <td>{{ pipeline.createTime }}</td>-->
