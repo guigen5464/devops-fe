@@ -8,9 +8,9 @@ import PipelineConfigPage from "@/components/pipeline/PipelineConfigPage";
 import PipelineDeployPage from "@/components/pipeline/PipelineDeployPage";
 import PipelineBuildPage from "@/components/pipeline/PipelineBuildPage";
 import LogoutPage from "@/components/login/LogoutPage";
-import FlowerPage from "@/components/examples/FlowerPage";
 import PipelineBuildHistoryPage from "@/components/pipeline/PipelineBuildHistoryPage";
-
+import 'view-ui-plus/dist/styles/viewuiplus.css';
+import ViewUIPlus from 'view-ui-plus';
 
 // 2. 定义一些路由
 // 每个路由都需要映射到一个组件。
@@ -20,7 +20,8 @@ const routes = [
         path: '/',
         name: 'homePage',
         components: {
-            default: HomePage,
+            // default: HomePage,
+            default: PipelinePage,
             // // LeftSidebar: LeftSidebar 的缩写
             // LeftSidebar,
             // // 它们与 `<router-view>` 上的 `name` 属性匹配
@@ -39,7 +40,8 @@ const routes = [
     },
     {path: '/users', component: UserListPage},
     {
-        path: '/pipelines',
+        // path: '/pipelines',
+        path: '/',
         name: 'pipelinePage',
         component: PipelinePage
     },
@@ -65,12 +67,6 @@ const routes = [
         path: '/pipelines/:pipelineName/deploy',
         name: 'pipelineDeployPage',
         component: PipelineDeployPage,
-        props: true
-    },
-    {
-        path: '/flower',
-        name: 'flowerPage',
-        component: FlowerPage,
         props: true
     },
     // {path: '/', component: Home},
@@ -114,5 +110,5 @@ const app = createApp({})
 //确保 _use_ 路由实例使
 //整个应用支持路由。
 app.use(router)
-
-app.mount('#app')
+    .use(ViewUIPlus)
+    .mount('#app');

@@ -6,6 +6,9 @@ npm install vue-router
 npm install axios
 npm install moment
 
+npm install view-ui-plus --save
+npm install babel-plugin-import --save-dev
+
 
 # Reference
 

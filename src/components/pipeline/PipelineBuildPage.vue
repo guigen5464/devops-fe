@@ -17,12 +17,12 @@
             <td>{{ run.durationInMillis / 1000 }}秒</td>
           </tr>
         </table>
-<!--        <button id="buildPipelineButton" @click="buildPipeline()">-->
-<!--          构建流水线-->
-<!--        </button>-->
-<!--        <button id="getPipelineLogButton" @click="getPipelineLog()">-->
-<!--          查看构建日志-->
-<!--        </button>-->
+        <!--        <button id="buildPipelineButton" @click="buildPipeline()">-->
+        <!--          构建流水线-->
+        <!--        </button>-->
+        <!--        <button id="getPipelineLogButton" @click="getPipelineLog()">-->
+        <!--          查看构建日志-->
+        <!--        </button>-->
       </div>
       <div id="build-steps">
         <template v-for="node in nodes" :key="node.id">
@@ -132,7 +132,11 @@ export default {
           .then(function (response) {
             console.log(response.data.data);
             // that.stepLog = response.data.data;
-            that.logContext = response.data.data;
+            if (response.data.data.length === 0) {
+              that.logContext = '没有日志';
+            } else {
+              that.logContext = response.data.data;
+            }
           });
     },
     buildPipeline() {
