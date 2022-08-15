@@ -5,7 +5,7 @@
       <thead>
       <tr>
         <td>名称</td>
-        <td>构建历史</td>
+        <td>运行历史</td>
         <td>部署</td>
         <td>
           <Icon type="md-settings" />
@@ -23,12 +23,12 @@
           <router-link
               :to="{name:'pipelineBuildHistoryPage', params:{pipelineName: pipeline.name}}">
             <Icon type="ios-clock-outline" />
-            运行历史
+            查看
           </router-link>
         </td>
         <td>
           <router-link :to="{name:'pipelineDeployPage', params:{pipelineName: pipeline.name}}">
-            部署
+            前往部署
           </router-link>
         </td>
         <td>
@@ -95,5 +95,6 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/css/pipeline.css";
 
 </style>

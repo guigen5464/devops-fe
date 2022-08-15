@@ -1,0 +1,8 @@
+#pipeline-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#pipeline-list-table tr {
+    border: 1px #ddd solid;
+}

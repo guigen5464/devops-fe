@@ -26,26 +26,35 @@
       </div>
     </div>
     <div id="stages-div">
-      <template v-if="stages!=null && stages.stages!=null">
-        <div v-for="stage in stages.stages" :key="stage">
-          <input type="text" class="stageName" v-model="stage.name"/>
-          <div v-for="branch in stage.branches" :key="branch">
-            <div v-for="(step,index) in branch.steps" :key="step">
-              <div v-if="step.name==='git'">
-                <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'git'"></step-head-page>
-                <git-step-page :step="step"></git-step-page>
-              </div>
-              <div v-else-if="step.name==='echo'">
-                <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'echo'"></step-head-page>
-                <echo-step-page :step="step"></echo-step-page>
-                <!--            <echo-step-page v-model="step"></echo-step-page>-->
-              </div>
-              <div v-else-if="step.name==='sh'">
-                <step-head-page @remove="branch.steps.splice(index, 1)" :stepDisplayName="'shell'"></step-head-page>
-                <shell-step-page :step="step"></shell-step-page>
+      <template v-if="stages!=null">
+        <div v-for="stage in stages" :key="stage">
+          <!-- 父阶段名称         -->
+          <Title :level="3" v-model="stage.name" editable></Title>
+          <!--  childStage        -->
+          <template v-for="childStage in stage.stages" :key="childStage">
+            <!--  子阶段名称            -->
+            <Paragraph v-model="childStage.name" editable></Paragraph>
+            <div v-for="branch in childStage.branches" :key="branch">
+              <div v-for="(step,index) in branch.steps" :key="step">
+                <div v-if="step.name==='git'">
+                  <git-step-page :step="step"
+                                 :stepDisplayName="'git'"
+                                 :toolConfigs="toolsConfigs"
+                                 @remove="branch.steps.splice(index, 1)"></git-step-page>
+                </div>
+                <div v-else-if="step.name==='echo'">
+                  <echo-step-page :step="step"
+                                  :stepDisplayName="'echo'"
+                                  @remove="branch.steps.splice(index, 1)"></echo-step-page>
+                </div>
+                <div v-else-if="step.name==='sh'">
+                  <shell-step-page :step="step"
+                                   :stepDisplayName="'shell'"
+                                   @remove="branch.steps.splice(index, 1)"></shell-step-page>
+                </div>
               </div>
             </div>
-          </div>
+          </template>
         </div>
       </template>
       <div id="addStepDiv">
@@ -56,7 +65,7 @@
           <option value="git">git</option>
         </select>
         <Button id="addStepButton" type="info" ghost @click="addStep()">
-          添加步骤
+          添加阶段
         </Button>
       </div>
       <div id="createCredential">
@@ -96,19 +105,17 @@ import {redirectToPipeline} from "@/route-forward";
 import GitStepPage from "@/components/pipeline/step/GitStepPage";
 import EchoStepPage from "@/components/pipeline/step/EchoStepPage";
 import ShellStepPage from "@/components/pipeline/step/ShellStepPage";
-import StepHeadPage from "@/components/pipeline/step/StepHeadPage";
 import CommonPage from "@/components/common/CommonPage";
+import {Paragraph} from "view-ui-plus";
 
 export default {
-  components: {CommonPage, StepHeadPage, ShellStepPage, EchoStepPage, GitStepPage},
+  components: {Paragraph, CommonPage, ShellStepPage, EchoStepPage, GitStepPage},
   props: {
     pipelineName: String,
   },
   data() {
     return {
-      stages: {
-        stages: []
-      },
+      stages: [],
       tools: {
         tools: {},
       },
@@ -124,25 +131,28 @@ export default {
 
     axios.get('/api/jenkins/pipelines/' + this.pipelineName + '/config')
         .then(function (response) {
-          console.log(response.data.data);
-          that.stages = response.data.data.stages;
-          let responseTools = response.data.data.tools;
-          if (responseTools != null && responseTools.tools != null) {
-            for (let toolKey in responseTools.tools) {
-              that.tools.tools[toolKey] = responseTools.tools[toolKey];
+          // console.log(response.data.data);
+          if (response.data.data != null) {
+            that.stages = response.data.data.stages;
+            let responseTools = response.data.data.tools;
+            if (responseTools != null && responseTools.tools != null) {
+              for (let toolKey in responseTools.tools) {
+                that.tools.tools[toolKey] = responseTools.tools[toolKey];
+              }
             }
           }
         });
     // 获取工具配置
     axios.get('/api/jenkins/tools')
         .then(function (response) {
-          console.log(response.data);
+          // console.log(response.data);
           that.toolsConfigs = response.data.data;
         });
   },
   methods: {
     saveConfig() {
       console.log(this.tools);
+      console.log(this.stages);
       axios.put('/api/jenkins/pipelines/' + this.pipelineName + '/config',
           {
             "stages": this.stages,
@@ -155,25 +165,30 @@ export default {
           });
     },
     addStep() {
+      console.log(this.addStepType);
       const stage = {
         name: 'New Stage',
-        branches: [
-          {
-            steps: [
-              {
-                name: this.addStepType,
-                args: {
-                  argMap: {}
+        stages: [{
+          name: 'New Task',
+          branches: [
+            {
+              steps: [
+                {
+                  name: this.addStepType,
+                  args: {
+                    argMap: {}
+                  }
                 }
-              }
-            ]
-          }
-        ]
+              ]
+            }
+          ]
+        }]
       };
-      if (this.stages === null || this.stages.stages === null) {
-        this.stages = {stages: []}
+      if (this.stages === null) {
+        this.stages = []
       }
-      this.stages.stages.push(stage);
+      this.stages.push(stage);
+      console.log(this.stages)
     },
     createCredential() {
       axios.post('/api/jenkins/credentials',

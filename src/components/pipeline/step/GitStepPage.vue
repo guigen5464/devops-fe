@@ -1,7 +1,10 @@
 <template>
   <div class="gitDiv">
     <!--    {{ step }}-->
-
+    <div>
+      <Title :level="3" class="ivu-inline-block" v-model="stepDisplayName"></Title>
+      <Button type="error" :size="'small'" icon="md-close" @click="$emit('remove')"></Button>
+    </div>
     <div id="gitStepContent">
       <div>
         <label>
@@ -36,6 +39,8 @@ export default {
   name: "GitStepPage",
   props: {
     step: Object,
+    stepDisplayName: String,
+    toolsConfigs: [],
   },
   data() {
     return {
@@ -66,7 +71,6 @@ export default {
 </script>
 
 <style scoped>
-@import "@/assets/css/step.css";
 @import "@/assets/css/common.css";
 @import "@/assets/css/git-step.css";
 
