@@ -1,5 +1,9 @@
 # devops-fe
 
+## 运行
+
+package.json文件中，运行scripts/serve
+
 ## COMMAND
 
 npm install vue-router
